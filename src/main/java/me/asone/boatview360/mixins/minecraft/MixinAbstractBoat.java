@@ -37,7 +37,11 @@ import net.minecraft.world.entity.Entity;
 public class MixinAbstractBoat {
 	@Redirect(
 			method = "clampRotation",
-			at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(FFF)F")
+			//? if >26.3 {
+			at = @At(value = "INVOKE", target = "Ljava/lang/Math;clamp(FFF)F")
+			//?} else {
+			/*at = @At(value = "INVOKE", target = "Lnet/minecraft/util/Mth;clamp(FFF)F")
+			*///?}
 	)
 	private float modifyClamp(float value, float min, float max, Entity passenger) {
 		return MathUtil.modifyClamp(value, min, max, passenger);

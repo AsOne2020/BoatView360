@@ -69,7 +69,7 @@ dependencies {
 	}
 
 	if (loader == 'fabric') {
-		autoImplementation "net.fabricmc:fabric-loader:${project['deps.fabric_loader']}"
+		autoImplementation "net.fabricmc:fabric-loader:${parsed <= '26.3' ? project['deps.fabric_loader'] : project['deps.fabric_loader_26_4']}"
 	} else if (loader == 'forge') {
 		forge "net.minecraftforge:forge:${mcVersion}-${project['forge_version']}"
 	} else if (loader == 'neoforge') {

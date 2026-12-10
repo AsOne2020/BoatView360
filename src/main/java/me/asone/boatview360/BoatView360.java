@@ -20,7 +20,7 @@
 
 package me.asone.boatview360;
 
-//? fabric {
+//? if fabric {
 import net.fabricmc.api.ModInitializer;
 //?} elif forge {
 /*import net.minecraftforge.fml.common.Mod;
@@ -29,17 +29,17 @@ import net.minecraftforge.fml.loading.LoadingModList;
 /*import net.neoforged.fml.common.Mod;
 *///?}
 
-//? forgelike {
+//? if forgelike {
 /*@Mod(BoatView360.MOD_ID)
 *///?}
 public class BoatView360
-		//? fabric {
+		//? if fabric {
 		implements ModInitializer
 		//?}
 {
 	public static final String MOD_ID = "boatview360";
 
-	//? fabric {
+	//? if fabric {
 	@Override
 	public void onInitialize() {
 	}

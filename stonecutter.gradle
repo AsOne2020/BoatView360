@@ -3,7 +3,7 @@ plugins {
 }
 
 stonecutter {
-	active '26.3-fabric'
+	active '26.4-fabric'
 
 	parameters {
 		def loader = node.project.name.split('-').last()

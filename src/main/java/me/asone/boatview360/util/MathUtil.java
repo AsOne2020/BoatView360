@@ -22,11 +22,14 @@ package me.asone.boatview360.util;
 
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.util.Mth;
 
 public class MathUtil {
+	public static float clamp(final float value, final float min, final float max) {
+		return value < min ? min : Math.min(value, max);
+	}
+
 	public static float modifyClamp(float value, float min, float max, Entity passenger) {
-		float g = Mth.clamp(value, min, max);
+		float g = clamp(value, min, max);
 		if (passenger instanceof Player) {
 				if (g != value) passenger.setYBodyRot(passenger.getViewYRot(1F) - g);
 			return value;

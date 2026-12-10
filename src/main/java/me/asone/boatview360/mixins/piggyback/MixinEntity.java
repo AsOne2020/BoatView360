@@ -33,6 +33,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
+import me.asone.boatview360.util.MathUtil;
 
 @Restriction(require = @Condition(value = "piggyback"))
 @Mixin(Entity.class)
@@ -49,7 +50,7 @@ public abstract class MixinEntity {
 		if (this.hasPassenger(passenger) && ((Object) this) instanceof Player player) {
 			float bodyYaw = player.getVisualRotationYInDegrees();
 			float f = Mth.wrapDegrees(passenger.yRotO - bodyYaw);
-			float g = Mth.clamp(f, -105F, 105F);
+			float g = MathUtil.clamp(f, -105F, 105F);
 			passenger.setYRot(passenger.yRotO);
 			passenger.setYBodyRot(g == f ? bodyYaw : passenger.yRotO - g);
 		}
