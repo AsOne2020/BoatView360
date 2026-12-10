@@ -14,7 +14,7 @@ pluginManagement {
 }
 
 plugins {
-	id 'dev.kikugie.stonecutter' version '0.9.8'
+	id 'dev.kikugie.stonecutter' version '0.10.1'
 }
 
 stonecutter {
@@ -30,7 +30,7 @@ stonecutter {
 			version(file.name, file.name.replaceFirst(/-[^-]+$/, ''))
 		}
 
-		vcsVersion = '26.3-fabric'
+		vcsVersion = '26.4-fabric'
 	}
 }
 
